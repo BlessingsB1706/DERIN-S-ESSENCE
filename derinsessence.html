@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DERIN'S ESSENCE - Elegance You Can Taste</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #D4A373;
+            --secondary: #FEFAE0;
+            --accent: #CCD5AE;
+            --dark: #333333;
+            --light: #FAF9F6;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Hero Background - Optimized for speed (w=1200, q=60) */
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=60');
+            background-size: cover;
+            background-position: center;
+            min-height: 90vh;
+        }
+        
+        /* Smoother Nav Underline */
+        .menu-item {
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .menu-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--primary);
+            transition: all 0.3s ease-in-out;
+            transform: translateX(-50%);
+        }
+        .menu-item:hover::after {
+            width: 100%;
+        }
+        
+        /* Micro-interactions */
+        .service-card {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-bottom-color: var(--primary);
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            transition: all 0.4s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(212, 163, 115, 0.15);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        .gallery-item img {
+            transition: transform 0.7s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Glassmorphism Navbar State */
+        .nav-scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding-top: 0.75rem !important;
+            padding-bottom: 0.75rem !important;
+        }
+
+        /* Mobile Menu Slide */
+        #mobile-menu {
+            transition: max-height 0.4s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white p-1 rounded-xl shadow-inner drop-shadow-md" id="nav-logo-plac">
+                        <img src="logo.png" alt="Derin's Essence Logo" class="h-8 md:h-10 w-auto object-contain" id="nav-logo-img">
+                    </div>
+                    <div class="heading-font text-2xl md:text-3xl font-extrabold tracking-wide transition-all duration-300 drop-shadow-lg" id="nav-logo">
+                        <span id="logo-first" class="text-amber-400 transition-colors duration-300">DERIN'S</span> 
+                        <span id="logo-second" class="text-white transition-colors duration-300">ESSENCE</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8" id="nav-links">
+                    <a href="#home" class="menu-item text-white drop-shadow-md font-medium hover:text-amber-400 transition-all duration-300">Home</a>
+                    <a href="#about" class="menu-item text-white drop-shadow-md font-medium hover:text-amber-400 transition-all duration-300">Our Story</a>
+                    <a href="#services" class="menu-item text-white drop-shadow-md font-medium hover:text-amber-400 transition-all duration-300">Services</a>
+                    <a href="#gallery" class="menu-item text-white drop-shadow-md font-medium hover:text-amber-400 transition-all duration-300">Gallery</a>
+                    <a href="#contact" class="menu-item text-white drop-shadow-md font-medium hover:text-amber-400 transition-all duration-300">Contact</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="drop-shadow-lg focus:outline-none transition-transform duration-300 hover:scale-110">
+                        <i id="menu-icon" class="fas fa-bars text-3xl text-white transition-colors duration-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="md:hidden bg-white shadow-lg absolute w-full top-full left-0 border-t border-gray-100">
+            <div class="flex flex-col space-y-4 py-6 px-8">
+                <a href="#home" class="text-gray-800 hover:text-amber-700 font-medium">Home</a>
+                <a href="#about" class="text-gray-800 hover:text-amber-700 font-medium">Our Story</a>
+                <a href="#services" class="text-gray-800 hover:text-amber-700 font-medium">Services</a>
+                <a href="#gallery" class="text-gray-800 hover:text-amber-700 font-medium">Gallery</a>
+                <a href="#contact" class="text-gray-800 hover:text-amber-700 font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <section id="home" class="hero flex items-center justify-center text-center text-white relative">
+        <div class="container mx-auto px-6 mt-16">
+            <div class="animate-on-scroll">
+                <h1 class="heading-font text-5xl md:text-7xl font-bold mb-6 tracking-tight drop-shadow-lg">Flavour. Style. Excellence.</h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto font-light drop-shadow-md">From our kitchen to your event table.</p>
+                <p class="text-lg mb-12 max-w-2xl mx-auto opacity-90 drop-shadow-md">Bespoke catering and confectionery crafted with passion and precision.</p>
+                <a href="#services" class="bg-amber-700 hover:bg-amber-800 text-white px-8 py-4 rounded-full font-medium transition duration-300 inline-block shadow-lg hover:shadow-xl transform hover:-translate-y-1 border border-amber-600">Explore Our Services</a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 right-0 flex justify-center">
+            <a href="#about" class="text-white opacity-80 hover:opacity-100 transition-opacity">
+                <i class="fas fa-chevron-down text-3xl animate-bounce drop-shadow-md"></i>
+            </a>
+        </div>
+    </section>
+    
+    <section id="about" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 animate-on-scroll">
+                    <h2 class="heading-font text-4xl md:text-5xl font-bold mb-6 text-gray-900">Meet Derin's Essence</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed text-lg">A premium confectionery and catering brand redefining how events taste and feel. From intimate bridal showers to grand corporate banquets, we serve elegance in every bite.</p>
+                    <p class="text-gray-600 mb-8 leading-relaxed text-lg">Based in Osun and Lagos, but we deliver satisfaction nationwide. Our passion lies in blending exceptional flavors with contemporary presentation, making us synonymous with impeccable service.</p>
+                    <a href="#contact" class="border-2 border-amber-700 text-amber-700 hover:bg-amber-700 hover:text-white px-8 py-3 rounded-full font-medium transition duration-300 inline-block">Connect With Us</a>
+                </div>
+                <div class="md:w-1/2 animate-on-scroll" style="transition-delay: 0.2s;">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=60" loading="lazy" alt="Chef preparing food" class="rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                        <div class="absolute -bottom-8 -left-8 bg-white p-6 rounded-xl shadow-xl hidden md:block border-l-4 border-amber-700">
+                            <p class="text-gray-800 font-medium italic text-lg">"Crafting memories, one bite at a time."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="services" class="py-24 bg-amber-50/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="heading-font text-4xl md:text-5xl font-bold mb-4 text-gray-900">Our Offerings</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">From custom cakes to full-service catering, we bring your vision to life with exquisite flavors and presentation.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="service-card bg-white p-10 rounded-2xl shadow-sm text-center animate-on-scroll" style="transition-delay: 0.1s">
+                    <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-amber-700 text-3xl mb-6">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-4">Catering Services</h3>
+                    <p class="text-gray-600 leading-relaxed">Weddings, parties, corporate events & more. Our full-service catering includes menu planning, preparation, and professional service staff.</p>
+                </div>
+                
+                <div class="service-card bg-white p-10 rounded-2xl shadow-sm text-center animate-on-scroll" style="transition-delay: 0.2s">
+                    <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-amber-700 text-3xl mb-6">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-4">Cakes & Pastries</h3>
+                    <p class="text-gray-600 leading-relaxed">Custom cakes, cookies, chin-chin, puff-puff, cupcakes & treats. Each creation is a masterpiece designed just for you.</p>
+                </div>
+                
+                <div class="service-card bg-white p-10 rounded-2xl shadow-sm text-center animate-on-scroll" style="transition-delay: 0.3s">
+                    <div class="w-20 h-20 mx-auto bg-amber-100 rounded-full flex items-center justify-center text-amber-700 text-3xl mb-6">
+                        <i class="fas fa-glass-cheers"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-4">Event Styling</h3>
+                    <p class="text-gray-600 leading-relaxed">Elegant displays and curated snack bars that wow your guests. We transform spaces into Instagram-worthy experiences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-y border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="heading-font text-4xl md:text-5xl font-bold mb-4 text-gray-900">Curated Experiences</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Thoughtfully bundled packages designed to elevate your specific event needs.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 hover:border-amber-200 hover:shadow-lg transition-all duration-300 animate-on-scroll group" style="transition-delay: 0.1s">
+                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-amber-700 text-2xl mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-2 text-gray-900">The Intimate</h3>
+                    <p class="text-amber-700 font-medium mb-6 text-sm uppercase tracking-wider">Perfect for 10-50 Guests</p>
+                    <ul class="space-y-4 mb-8 text-gray-600">
+                        <li class="flex items-start"><i class="fas fa-check text-amber-500 mt-1 mr-3 text-sm"></i> Single-tier signature cake</li>
+                        <li class="flex items-start"><i class="fas fa-check text-amber-500 mt-1 mr-3 text-sm"></i> Assorted premium small chops</li>
+                        <li class="flex items-start"><i class="fas fa-check text-amber-500 mt-1 mr-3 text-sm"></i> 2 varieties of signature desserts</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 px-4 bg-white border-2 border-gray-200 text-center text-gray-800 font-medium rounded-xl hover:border-amber-700 hover:text-amber-700 transition-colors">Inquire Now</a>
+                </div>
+
+                <div class="bg-amber-700 rounded-3xl p-8 text-white shadow-xl animate-on-scroll transform md:-translate-y-4" style="transition-delay: 0.2s">
+                    <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white text-2xl mb-6 shadow-sm">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-2">The Grand Royal</h3>
+                    <p class="text-amber-200 font-medium mb-6 text-sm uppercase tracking-wider">Weddings & Milestones</p>
+                    <ul class="space-y-4 mb-8 text-amber-50">
+                        <li class="flex items-start"><i class="fas fa-check text-amber-300 mt-1 mr-3 text-sm"></i> Majestic 3+ tier custom cake</li>
+                        <li class="flex items-start"><i class="fas fa-check text-amber-300 mt-1 mr-3 text-sm"></i> Full-service catering menu</li>
+                        <li class="flex items-start"><i class="fas fa-check text-amber-300 mt-1 mr-3 text-sm"></i> Complete dessert table styling</li>
+                        <li class="flex items-start"><i class="fas fa-check text-amber-300 mt-1 mr-3 text-sm"></i> Dedicated event service staff</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-4 px-4 bg-white text-center text-amber-800 font-bold rounded-xl hover:bg-gray-50 transition-colors shadow-md">Book Consultation</a>
+                </div>
+
+                <div class="bg-gray-50 rounded-3xl p-8 border border-gray-100 hover:border-amber-200 hover:shadow-lg transition-all duration-300 animate-on-scroll group" style="transition-delay: 0.3s">
+                    <div class="w-14 h-14 bg-white rounded-full flex items-center justify-center text-amber-700 text-2xl mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 class="heading-font text-2xl font-bold mb-2 text-gray-900">Corporate Elite</h3>
+                    <p class="text-amber-700 font-medium mb-6 text-sm uppercase tracking-wider">For Brands & Retreats</p>
+                    <ul class="space-y-4 mb-8 text-gray-600">
+                        <li class="flex items-start"><i class="fas fa-check text-amber-500 mt-1 mr-3 text-sm"></i> Branded cupcakes & pastries</li>
+                        <li class="flex items-start"><i class="fas fa-check text-amber-500 mt-1 mr-3 text-sm"></i> Gourmet snack boxes</li>
+                        <li class="flex items-start"><i class="fas fa-check text-amber-500 mt-1 mr-3 text-sm"></i> Executive lunch platters</li>
+                    </ul>
+                    <a href="#contact" class="block w-full py-3 px-4 bg-white border-2 border-gray-200 text-center text-gray-800 font-medium rounded-xl hover:border-amber-700 hover:text-amber-700 transition-colors">Request Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-32 bg-fixed bg-center bg-no-repeat bg-cover" style="background-image: url('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=60')">
+        <div class="container mx-auto px-6 text-center text-white">
+            <div class="max-w-3xl mx-auto bg-black/60 backdrop-blur-sm p-10 rounded-2xl animate-on-scroll">
+                <h2 class="heading-font text-4xl md:text-5xl font-bold mb-6">Elegance You Can Taste</h2>
+                <p class="text-lg mb-8 text-gray-200">Our commitment to quality ingredients, innovative recipes, and stunning presentation sets us apart in the catering scene.</p>
+                <a href="#contact" class="bg-amber-700 hover:bg-amber-800 text-white px-10 py-4 rounded-full font-medium transition duration-300 inline-block transform hover:scale-105">Connect With Us</a>
+            </div>
+        </div>
+    </section>
+    
+    <section class="py-24 bg-amber-50/50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="heading-font text-4xl md:text-5xl font-bold mb-4 text-gray-900">What Our Clients Say</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">Don't just take our word for it - hear from those who've experienced Derin's Essence.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-2xl animate-on-scroll shadow-lg" style="transition-delay: 0.1s">
+                    <div class="text-amber-500 mb-6 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-8 italic">"Derin's Essence made our wedding unforgettable. Guests are still talking about the small chops! The presentation was exquisite."</p>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="font-bold text-gray-900 text-lg">Aisha & Tunde</p>
+                        <p class="text-sm text-amber-700 font-medium">Lagos</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl animate-on-scroll shadow-lg" style="transition-delay: 0.2s">
+                    <div class="text-amber-500 mb-6 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-8 italic">"The cakes are divine. Presentation? On another level! The birthday cake was almost too beautiful to cut - but so delicious."</p>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="font-bold text-gray-900 text-lg">Bolanle A.</p>
+                        <p class="text-sm text-amber-700 font-medium">Osun</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-2xl animate-on-scroll shadow-lg" style="transition-delay: 0.3s">
+                    <div class="text-amber-500 mb-6 text-lg">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 mb-8 italic">"Our corporate retreat catering was handled flawlessly. The guests were impressed with the flavors presented in such a sophisticated way."</p>
+                    <div class="border-t border-gray-100 pt-4">
+                        <p class="font-bold text-gray-900 text-lg">Emeka O.</p>
+                        <p class="text-sm text-amber-700 font-medium">Corporate Client</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="gallery" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="heading-font text-4xl md:text-5xl font-bold mb-4 text-gray-900">Our Visual Menu</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto text-lg">A visual feast of our creations and events</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="gallery-item animate-on-scroll" style="transition-delay: 0.1s">
+                    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" loading="lazy" alt="Event Setup" class="w-full h-72 object-cover">
+                </div>
+                <div class="gallery-item animate-on-scroll" style="transition-delay: 0.2s">
+                    <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" loading="lazy" alt="Cake Decorating" class="w-full h-72 object-cover">
+                </div>
+                <div class="gallery-item animate-on-scroll" style="transition-delay: 0.3s">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=60" loading="lazy" alt="Nigerian Snacks" class="w-full h-72 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gray-50 border-t border-gray-100">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12 animate-on-scroll">
+                <h2 class="heading-font text-3xl md:text-4xl font-bold mb-4 text-gray-900">FEATURE TREATS</h2>
+                <p class="text-gray-600 max-w-xl mx-auto text-lg">A selection of our most loved and requested masterpieces, now presented in a clean, professional grid.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="gallery-item rounded-2xl shadow-sm bg-white animate-on-scroll" style="transition-delay: 0.1s">
+                    <img src="product_1.jpg" loading="lazy" alt="Featured Treat 1" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl shadow-sm bg-white animate-on-scroll" style="transition-delay: 0.2s">
+                    <img src="product_2.jpg" loading="lazy" alt="Featured Treat 2" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl shadow-sm bg-white animate-on-scroll" style="transition-delay: 0.3s">
+                    <img src="product_3.jpg" loading="lazy" alt="Featured Treat 3" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl shadow-sm bg-white animate-on-scroll" style="transition-delay: 0.4s">
+                    <img src="product_4.jpg" loading="lazy" alt="Featured Treat 4" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl shadow-sm bg-white animate-on-scroll" style="transition-delay: 0.5s">
+                    <img src="product_5.jpg" loading="lazy" alt="Featured Treat 5" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl shadow-sm bg-white animate-on-scroll" style="transition-delay: 0.6s">
+                    <img src="product_6.jpg" loading="lazy" alt="Featured Treat 6" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl shadow-sm bg-white animate-on-scroll" style="transition-delay: 0.7s">
+                    <img src="product_7.png" loading="lazy" alt="Featured Treat 7" class="w-full h-48 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="py-24 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+                <div class="lg:w-5/12 bg-gray-900 text-white p-12 animate-on-scroll relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-amber-700/20 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                    
+                    <h2 class="heading-font text-3xl md:text-4xl font-bold mb-6 relative z-10">Let's Make Magic Happen</h2>
+                    <p class="text-gray-300 mb-10 relative z-10">Get in touch for bookings, consultations, or tastings. We'd love to discuss how we can make your next event unforgettable.</p>
+                    
+                    <div class="space-y-8 relative z-10">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-amber-500 mr-4 shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="mt-1">
+                                <h4 class="font-bold text-white mb-1">Service Area</h4>
+                                <p class="text-gray-400">Based in Osun and Lagos, but deliver satisfaction nationwide.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-amber-500 mr-4 shrink-0">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="mt-1">
+                                <h4 class="font-bold text-white mb-1">Call Us</h4>
+                                <p class="text-gray-400">+234 912 591 5804</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gray-800 rounded-full flex items-center justify-center text-amber-500 mr-4 shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="mt-1">
+                                <h4 class="font-bold text-white mb-1">Email Us</h4>
+                                <p class="text-gray-400">derinsessence@gmail.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-7/12 p-12 animate-on-scroll">
+                    <form id="contactForm">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-sm text-gray-700 font-medium mb-2">Your Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-shadow">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm text-gray-700 font-medium mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-shadow">
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="phone" class="block text-sm text-gray-700 font-medium mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-shadow">
+                            </div>
+                            <div>
+                                <label for="event" class="block text-sm text-gray-700 font-medium mb-2">Event Type</label>
+                                <select id="event" name="event" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-shadow">
+                                    <option value="">Select an event type</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="birthday">Birthday</option>
+                                    <option value="corporate">Corporate Event</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <label for="message" class="block text-sm text-gray-700 font-medium mb-2">Your Message</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 transition-shadow"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white px-6 py-4 rounded-xl font-bold transition duration-300 shadow-md">Send Message</button>
+                    </form>
+
+                    <div id="successMessage" class="hidden flex flex-col items-center justify-center text-center h-full py-10">
+                        <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-4xl mb-6">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3 class="heading-font text-3xl font-bold text-gray-900 mb-4">Message Sent!</h3>
+                        <p class="text-gray-600 mb-8 max-w-md">Thank you for reaching out to Derin's Essence. We'll review your request and get back to you shortly.</p>
+                        
+                        <div class="w-full border-t border-gray-100 pt-8 mt-2">
+                            <p class="text-sm font-medium text-gray-500 mb-4 uppercase tracking-wider">Want faster response?</p>
+                            <a href="https://wa.link/hmk9b6" target="_blank" class="inline-flex items-center justify-center w-full bg-[#25D366] hover:bg-[#128C7E] text-white px-6 py-4 rounded-xl font-bold transition duration-300 shadow-md">
+                                <i class="fab fa-whatsapp text-2xl mr-3"></i> Chat with us on WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="bg-gray-950 text-white py-16 border-t-4 border-amber-700">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start">
+                <div class="mb-10 md:mb-0 md:w-1/3">
+                    <div class="heading-font text-3xl font-bold mb-6 flex items-center gap-3">
+                        <img src="logo.png" alt="Derin's Essence Logo" class="h-8 w-auto object-contain bg-white rounded-xl p-1 shadow-inner drop-shadow-md">
+                        <div>
+                            <span class="text-amber-500">DERIN'S</span> ESSENCE
+                        </div>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed mb-6">Elegance You Can Taste. Delivering premium confectionery and catering satisfaction nationwide.</p>
+                    
+                    <div class="flex space-x-4">
+                        <a href="https://vm.tiktok.com/ZS9egS9Do5jJT-ZhauM/" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-amber-700 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://www.instagram.com/derinsessence?igsh=MWxwcHRnc2JtM2ZoeQ==" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-amber-700 hover:text-white transition-colors duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.link/hmk9b6" target="_blank" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-[#25D366] hover:text-white transition-colors duration-300">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mb-10 md:mb-0">
+                    <h4 class="font-bold text-lg mb-6 tracking-wider">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-amber-500 transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-amber-500 transition-colors">Our Story</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-amber-500 transition-colors">Services</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-amber-500 transition-colors">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-6 tracking-wider">Contact Info</h4>
+                    <p class="text-gray-400 mb-3 flex items-center"><i class="fas fa-map-marker-alt w-6 text-amber-500 mr-2"></i> Osun & Lagos</p>
+                    <p class="text-gray-400 mb-3 flex items-center"><i class="fas fa-phone-alt w-6 text-amber-500 mr-2"></i> +234 912 591 5804</p>
+                    <p class="text-gray-400 flex items-center"><i class="fas fa-envelope w-6 text-amber-500 mr-2"></i> derinsessence@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; <span id="currentYear"></span> DERIN'S ESSENCE. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Crafted with sweetness & soul.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const navbar = document.getElementById('navbar');
+        const logoFirst = document.getElementById('logo-first');
+        const logoSecond = document.getElementById('logo-second');
+        const navLogoContainer = document.getElementById('nav-logo');
+        const navLinks = document.querySelectorAll('#nav-links a');
+        const menuIcon = document.getElementById('menu-icon');
+        const menuToggleBtn = document.getElementById('menu-toggle');
+        // Let's grab the logo plac container so we can update its shadows on scroll
+        const navLogoPlac = document.getElementById('nav-logo-plac');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                // Scrolled down: Add white background, change text to dark, remove plac shadows
+                navbar.classList.add('nav-scrolled');
+                logoFirst.classList.replace('text-amber-400', 'text-amber-700');
+                logoSecond.classList.replace('text-white', 'text-gray-900');
+                navLogoContainer.classList.remove('drop-shadow-lg');
+                navLogoPlac.classList.remove('drop-shadow-md');
+                
+                navLinks.forEach(link => {
+                    link.classList.replace('text-white', 'text-gray-800');
+                    link.classList.remove('drop-shadow-md');
+                });
+                menuIcon.classList.replace('text-white', 'text-gray-800');
+                menuToggleBtn.classList.remove('drop-shadow-lg');
+            } else {
+                // At top: Remove white background, change text back to white, add plac shadows
+                navbar.classList.remove('nav-scrolled');
+                logoFirst.classList.replace('text-amber-700', 'text-amber-400');
+                logoSecond.classList.replace('text-gray-900', 'text-white');
+                navLogoContainer.classList.add('drop-shadow-lg');
+                navLogoPlac.classList.add('drop-shadow-md');
+                
+                navLinks.forEach(link => {
+                    link.classList.replace('text-gray-800', 'text-white');
+                    link.classList.add('drop-shadow-md');
+                });
+                menuIcon.classList.replace('text-gray-800', 'text-white');
+                menuToggleBtn.classList.add('drop-shadow-lg');
+            }
+        });
+
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuToggleBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('open');
+            if(mobileMenu.classList.contains('open')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+        
+        function checkScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < window.innerHeight - 80) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', checkScroll);
+        checkScroll();
+
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault(); 
+                
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalBtnText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+                submitBtn.disabled = true;
+
+                const formData = new FormData(this);
+
+                try {
+                    // Correct Formspree endpoint (preserves previous correct change)
+                    const response = await fetch('https://formspree.io/f/xgolqayg', {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        contactForm.classList.add('hidden');
+                        successMessage.classList.remove('hidden');
+                        setTimeout(() => {
+                            successMessage.classList.add('animate-on-scroll', 'visible');
+                        }, 50);
+                        contactForm.reset(); 
+                    } else {
+                        alert("Oops! There was a problem submitting your form. Please try again.");
+                        submitBtn.innerHTML = originalBtnText;
+                        submitBtn.disabled = false;
+                    }
+                } catch (error) {
+                    alert("Oops! Check your internet connection and try again.");
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
